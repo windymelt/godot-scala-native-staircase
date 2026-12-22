@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.62, 0.7, 0.78, 1)
+sky_horizon_color = Color(0.8, 0.71, 0.61, 1)
+ground_bottom_color = Color(0.55, 0.5, 0.45, 1)
+ground_horizon_color = Color(0.8, 0.71, 0.61, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.4
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 0.8
+ssao_intensity = 2.5
+fog_enabled = true
+fog_light_color = Color(0.8, 0.71, 0.61, 1)
+fog_mode = 1
+fog_density = 1.0
+fog_depth_begin = 18.0
+fog_depth_end = 80.0
+
+[sub_resource type="PlaneMesh" id="floor_mesh"]
+size = Vector2(400, 400)
+
+[sub_resource type="StandardMaterial3D" id="floor_mat"]
+albedo_color = Color(0.5, 0.43, 0.36, 1)
+roughness = 0.85
+
+[sub_resource type="WorldBoundaryShape3D" id="floor_shape"]
+
+[node name="Stage" type="Stage"]
+
+[node name="Camera" type="Camera3D" parent="."]
+fov = 45.0
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-42, 35, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.15
+light_angular_distance = 1.5
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("floor_mesh")
+material_override = SubResource("floor_mat")
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="Hud"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -48.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(0.25, 0.2, 0.16, 1)
+theme_override_font_sizes/font_size = 18
+text = "Space: 球を追加   R: 別の階段   ドラッグ: 回転   ホイール: 拡大縮小"
